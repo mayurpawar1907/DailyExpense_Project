@@ -1,7 +1,7 @@
 // src/components/Navbar.jsx
 import React, { useState } from "react";
 import logo from "../assets/logo.svg";
-import Setting from "../assets/setting.svg";
+
 import Notification from "../assets/notification.svg";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { motion, AnimatePresence } from "framer-motion";
