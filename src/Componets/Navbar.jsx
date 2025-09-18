@@ -1,15 +1,17 @@
 // src/components/Navbar.jsx
 import React, { useState } from "react";
-import logo from "../assets/logo.png";
-import Setting from "../assets/setting.png";
-import Notification from "../assets/notification.png";
+import logo from "../assets/logo.svg";
+import Setting from "../assets/setting.svg";
+import Notification from "../assets/notification.svg";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { motion, AnimatePresence } from "framer-motion";
 import Login from "../Componets/Login";
 import Signup from "./Signup";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../Featurs/auth/authslice";
-import profile from "../assets/profile.png";
+import profile3 from "../assets/profile3.svg";
+// ✅ FIX: use NavLink from react-router-dom
+import { NavLink } from "react-router-dom";
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -17,7 +19,7 @@ function Navbar() {
   const [isSignupOpen, setIsSignupOpen] = useState(false);
 
   const dispatch = useDispatch();
-  const { isLoggedIn, currentUser } = useSelector(state => state.auth);
+  const { isLoggedIn, currentUser } = useSelector((state) => state.auth);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -26,34 +28,38 @@ function Navbar() {
   return (
     <nav className="w-full bg-white h-[50px] shadow-sm px-4 md:px-6 flex items-center justify-between relative z-50">
       {/* Logo */}
-      <div className="flex items-center gap-2 cursor-pointer">
-        <img src={logo} alt="Logo" className="h-[35px] w-[35px]" />
-        <h5 className="font-[Poppins] font-semibold text-lg cursor-pointer">Expense Tracker</h5>
-      </div>
+      <NavLink
+        to="/"
+        className="no-underline"
+        onClick={() => setIsMobileMenuOpen(false)} // ✅ close menu if clicked on mobile
+      >
+        <div className="flex items-center gap-2 cursor-pointer">
+          <img src={logo} alt="Logo" className="h-[30px] w-[30px]" />
+          <h6 className="font-[Poppins] font-semibold text-lg cursor-pointer">
+            {isLoggedIn ? `${currentUser?.name}'s Dashboard` : "Expense Tracker"}
+          </h6>
+        </div>
+      </NavLink>
 
       {/* Desktop Menu */}
       <div className="hidden md:flex items-center gap-6 ml-auto">
-        {/* Always show search bar */}
         <input
           type="text"
           placeholder="Search here..."
-          className="w-64 px-4 py-2 border border-gray-300 rounded-lg font-[Poppins] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-64 px-4 py-2 border border-gray-300 rounded-lg font-[Poppins] focus:outline-none focus:ring-2 focus:ring-black"
         />
 
         {!isLoggedIn ? (
           <>
-            {/* Show only Signup & Sign In */}
-            <p
-              onClick={() => setIsSignupOpen(true)}
-              className="cursor-pointer font-[Poppins] font-medium text-gray-700 hover:text-indigo-600 transition"
-            >
-              Signup
-            </p>
             <div
               className="flex items-center gap-2 cursor-pointer"
               onClick={() => setIsLoginOpen(true)}
             >
-              <img src={profile} alt="" className="h-6 w-6 hover:text-indigo-600 transition" />
+              <img
+                src={profile3}
+                alt=""
+                className="h-4 w-6 hover:text-indigo-600 transition"
+              />
               <p className="font-[Poppins] font-medium text-gray-700 hover:text-indigo-600 transition relative right-[8px]">
                 Sign In
               </p>
@@ -61,8 +67,21 @@ function Navbar() {
           </>
         ) : (
           <>
-            {/* Show full options after login */}
-            <p className="font-[Poppins] font-medium text-gray-700">{currentUser?.name}</p>
+            <div className="flex items-center">
+              <img src={profile3} alt="" className="h-4 w-6" />
+              <p className="font-[Poppins] font-medium text-gray-700">
+                {currentUser?.name}
+              </p>
+            </div>
+
+    
+            <NavLink
+              to="/dashboard"
+              className="px-3 py-1 rounded-lg font-[Poppins]  text-gray-700 hover:text-indigo-600   transition"
+            >
+              Dashboard
+            </NavLink>
+
             <button
               onClick={handleLogout}
               className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg font-[Poppins]"
@@ -71,8 +90,14 @@ function Navbar() {
             </button>
 
             <div className="flex items-center gap-4 cursor-pointer">
-              <img src={Setting} alt="Setting" className="h-6 w-6 hover:text-indigo-600 transition" />
-              <img src={Notification} alt="Notification" className="h-6 w-6 hover:text-indigo-600 transition" />
+              
+              <NavLink to="/notification">
+              <img
+                src={Notification}
+                alt="Notification"
+                className="h-6 w-6 hover:text-indigo-600 transition"
+              />
+              </NavLink>
             </div>
           </>
         )}
@@ -80,8 +105,15 @@ function Navbar() {
 
       {/* Mobile Menu Button */}
       <div className="md:hidden flex items-center ml-auto">
-        <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="focus:outline-none">
-          {isMobileMenuOpen ? <XMarkIcon className="h-6 w-6 text-gray-800" /> : <Bars3Icon className="h-6 w-6 text-gray-800" />}
+        <button
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="focus:outline-none"
+        >
+          {isMobileMenuOpen ? (
+            <XMarkIcon className="h-6 w-6 text-gray-800" />
+          ) : (
+            <Bars3Icon className="h-6 w-6 text-gray-800" />
+          )}
         </button>
       </div>
 
@@ -103,14 +135,34 @@ function Navbar() {
 
             {!isLoggedIn ? (
               <>
-                <p className="cursor-pointer font-[Poppins] font-medium" onClick={() => setIsSignupOpen(true)}>Signup</p>
-                <div className="flex items-center gap-2 cursor-pointer" onClick={() => setIsLoginOpen(true)}>
+                <p
+                  className="cursor-pointer font-[Poppins] font-medium"
+                  onClick={() => setIsSignupOpen(true)}
+                >
+                  Signup
+                </p>
+                <div
+                  className="flex items-center gap-2 cursor-pointer"
+                  onClick={() => setIsLoginOpen(true)}
+                >
                   <p className="font-[Poppins] font-medium">Sign In</p>
                 </div>
               </>
             ) : (
               <>
-                <p className="font-[Poppins] font-medium">{currentUser?.name}</p>
+                <p className="font-[Poppins] font-medium">
+                  {currentUser?.name}
+                </p>
+
+                {/* ✅ Dashboard Link in mobile */}
+                <NavLink
+                  to="/dashboard"
+                  className="font-[Poppins] text-black hover:text-black   transition"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Dashboard
+                </NavLink>
+
                 <button
                   onClick={handleLogout}
                   className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg font-[Poppins]"
@@ -120,7 +172,11 @@ function Navbar() {
 
                 <div className="flex items-center gap-4 cursor-pointer">
                   <img src={Setting} alt="Setting" className="h-6 w-6" />
-                  <img src={Notification} alt="Notification" className="h-6 w-6" />
+                  <img
+                    src={Notification}
+                    alt="Notification"
+                    className="h-6 w-6"
+                  />
                 </div>
               </>
             )}
@@ -139,7 +195,10 @@ function Navbar() {
           >
             <Login
               onClose={() => setIsLoginOpen(false)}
-              openSignup={() => { setIsLoginOpen(false); setIsSignupOpen(true); }}
+              openSignup={() => {
+                setIsLoginOpen(false);
+                setIsSignupOpen(true);
+              }}
             />
           </motion.div>
         )}
@@ -156,7 +215,10 @@ function Navbar() {
           >
             <Signup
               onClose={() => setIsSignupOpen(false)}
-              openLogin={() => { setIsSignupOpen(false); setIsLoginOpen(true); }}
+              openLogin={() => {
+                setIsSignupOpen(false);
+                setIsLoginOpen(true);
+              }}
             />
           </motion.div>
         )}
