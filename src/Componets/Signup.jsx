@@ -4,11 +4,13 @@ import { useForm } from "react-hook-form";
 import { signup } from "../Featurs/auth/authslice";
 import { useDispatch, useSelector } from "react-redux";
 import { toast, Bounce } from "react-toastify";
-import { CheckCircle2, XCircle } from "lucide-react"; // ✅ Icons
+import { CheckCircle2, XCircle } from "lucide-react";
+import { useNavigate } from "react-router-dom"; // ✅ Added
 
 export default function Signup({ onClose }) {
   const dispatch = useDispatch();
   const users = useSelector((state) => state.auth.users);
+  const navigate = useNavigate(); // ✅ Added
 
   const {
     register,
@@ -42,12 +44,14 @@ export default function Signup({ onClose }) {
       return;
     }
 
+    // ✅ Save new user
     dispatch(signup({ name: data.name, email: data.email, password: data.password }));
 
+    // ✅ Success toast
     toast.success(
       <div className="flex items-center gap-3">
         <CheckCircle2 className="w-6 h-6 text-green-600 animate-bounce" />
-        <span className="font-semibold tracking-wide">Signup Successful </span>
+        <span className="font-semibold tracking-wide">Signup Successful</span>
       </div>,
       {
         position: "top-center",
@@ -65,7 +69,12 @@ export default function Signup({ onClose }) {
     );
 
     reset();
-    onClose();
+
+    // ✅ Close modal if provided
+    if (onClose) onClose();
+
+    // ✅ Redirect to login
+    navigate("/login");
   };
 
   return (
@@ -77,6 +86,7 @@ export default function Signup({ onClose }) {
         transition={{ duration: 0.4 }}
         className="w-full max-w-md bg-white rounded-2xl shadow-xl p-6 mx-4 relative"
       >
+        {/* Close Button */}
         <button
           onClick={onClose}
           className="absolute top-3 right-3 text-gray-500 hover:text-gray-800 font-bold text-lg"
@@ -84,6 +94,7 @@ export default function Signup({ onClose }) {
           ✕
         </button>
 
+        {/* Heading */}
         <motion.h3
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
@@ -93,6 +104,7 @@ export default function Signup({ onClose }) {
           Signup
         </motion.h3>
 
+        {/* Form */}
         <form onSubmit={handleSubmit(onSubmit)}>
           {/* Name */}
           <div className="mb-4">
@@ -106,7 +118,9 @@ export default function Signup({ onClose }) {
               className="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-[Poppins]"
             />
             {errors.name && (
-              <p className="text-red-500 text-sm mt-1 font-[Poppins]">{errors.name.message}</p>
+              <p className="text-red-500 text-sm mt-1 font-[Poppins]">
+                {errors.name.message}
+              </p>
             )}
           </div>
 
@@ -128,7 +142,9 @@ export default function Signup({ onClose }) {
               className="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-[Poppins]"
             />
             {errors.email && (
-              <p className="text-red-500 text-sm mt-1 font-[Poppins]">{errors.email.message}</p>
+              <p className="text-red-500 text-sm mt-1 font-[Poppins]">
+                {errors.email.message}
+              </p>
             )}
           </div>
 
@@ -150,10 +166,13 @@ export default function Signup({ onClose }) {
               className="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-[Poppins]"
             />
             {errors.password && (
-              <p className="text-red-500 text-sm mt-1 font-[Poppins]">{errors.password.message}</p>
+              <p className="text-red-500 text-sm mt-1 font-[Poppins]">
+                {errors.password.message}
+              </p>
             )}
           </div>
 
+          {/* Submit Button */}
           <motion.button
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.95 }}

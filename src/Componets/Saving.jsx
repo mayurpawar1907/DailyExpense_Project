@@ -58,12 +58,16 @@ const GoalsPage = () => {
         </motion.h1>
 
         {/* Add Goal Button */}
-        <button
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
           onClick={() => setShowModal(true)}
-          className="mb-6 px-4 py-2 bg-gradient-to-r from-green-400 to-blue-500 text-white rounded-lg shadow hover:shadow-lg transition-all"
+          className="mb-6 px-5 py-2 bg-gradient-to-r from-green-400 to-blue-500 
+                     text-white rounded-lg shadow-lg hover:shadow-2xl 
+                     transition-all font-semibold tracking-wide"
         >
           ➕ Add New Goal
-        </button>
+        </motion.button>
 
         {/* Goals List */}
         <div className="grid md:grid-cols-2 gap-6">
@@ -138,17 +142,29 @@ const GoalsPage = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 z-50"
+            className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="bg-white rounded-xl p-6 w-96 shadow-lg"
+              initial={{ y: -50, opacity: 0, scale: 0.8 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: -50, opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.4, type: "spring", stiffness: 120 }}
+              className="bg-white rounded-2xl p-6 w-[400px] shadow-2xl relative"
             >
-              <h2 className="text-xl font-semibold mb-4">Add New Goal</h2>
+              {/* Close Button */}
+              <button
+                onClick={() => setShowModal(false)}
+                className="absolute top-3 right-3 text-gray-500 hover:text-gray-800 text-xl"
+              >
+                ✕
+              </button>
 
+              {/* Title */}
+              <h2 className="text-2xl font-bold text-center mb-6 bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">
+                🎯 Add New Goal
+              </h2>
+
+              {/* Inputs */}
               <input
                 type="text"
                 placeholder="Goal Title"
@@ -156,7 +172,7 @@ const GoalsPage = () => {
                 onChange={(e) =>
                   setNewGoal({ ...newGoal, title: e.target.value })
                 }
-                className="w-full border p-2 rounded mb-3"
+                className="w-full border border-gray-300 p-3 rounded-lg mb-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
               <input
                 type="number"
@@ -165,7 +181,7 @@ const GoalsPage = () => {
                 onChange={(e) =>
                   setNewGoal({ ...newGoal, target: e.target.value })
                 }
-                className="w-full border p-2 rounded mb-3"
+                className="w-full border border-gray-300 p-3 rounded-lg mb-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
               <input
                 type="number"
@@ -174,22 +190,27 @@ const GoalsPage = () => {
                 onChange={(e) =>
                   setNewGoal({ ...newGoal, saved: e.target.value })
                 }
-                className="w-full border p-2 rounded mb-3"
+                className="w-full border border-gray-300 p-3 rounded-lg mb-6 focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
 
+              {/* Buttons */}
               <div className="flex justify-end gap-3">
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 bg-gray-200 rounded"
+                  className="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition"
                 >
                   Cancel
-                </button>
-                <button
+                </motion.button>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={handleAddGoal}
-                  className="px-4 py-2 bg-blue-500 text-white rounded"
+                  className="px-5 py-2 bg-gradient-to-r from-green-400 to-blue-500 text-white rounded-lg shadow-lg hover:shadow-xl transition"
                 >
                   Add Goal
-                </button>
+                </motion.button>
               </div>
             </motion.div>
           </motion.div>

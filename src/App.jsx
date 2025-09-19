@@ -8,7 +8,7 @@ import Layout from "./Componets/Layout";
 import Login from "./Componets/Login";
 import Signup from "./Componets/Signup";
 import Sidebar from "./Componets/Sidebar";
-import Home from "./Componets/Home";
+import FirstPage from "./Componets/FirstPage";
 import AddExpense from "./Componets/AddExpense";
 import Calendar from "./Componets/Calendar"
 
@@ -21,7 +21,13 @@ import Calendar from "./Componets/Calendar"
  import ExpenseGraphPage from "./Componets/RTL";
  import   GoalsPage  from "./Componets/Saving"
  import BankTransactionsPage from "./Componets/Account";
-import { Ban } from "lucide-react";
+import SavingPlans from "./Componets/SavingPlans";
+import MyPlans from "./Componets/MyPlans";
+import AddPlan from "./Componets/AddPlans";
+import HomePage from "./Componets/HomePage";
+
+import LearnMore from "./Componets/LernMore";
+import DetailPage from "./Componets/DetailsPage";
 
 // ✅ PrivateRoute
 function PrivateRoute({ children }) {
@@ -49,11 +55,12 @@ function App() {
         <Routes>
           <Route path="/" element={<Layout />}>
             {/* Public */}
-            <Route index element={<Home />} />
+            <Route index element={<FirstPage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/add" element={<AddExpense />} />
              <Route path="/calendar" element={<Calendar/>} />
+                <Route path="/home" element={<HomePage/>} />
           
             <Route path="/notification" element={<NotificationPage/>} />
             
@@ -63,6 +70,13 @@ function App() {
             <Route path="/taskbudget" element={<ExpenseGraphPage/>}/>
              <Route path="/saving" element={<GoalsPage/>}/>
               <Route path="/banck" element={<BankTransactionsPage/>}/>
+                <Route path="/plans" element={<SavingPlans/>}/>
+                  <Route path="/myplans" element={<MyPlans/>}/>
+                  <Route path="/addplans" element={<AddPlan/>}/>
+                      <Route path="/learn" element={<LearnMore/>}/>
+                       <Route path="/dashboard/details/:type"  element={<DetailPage/>}/>
+
+                  
             
 
             {/* Private */}

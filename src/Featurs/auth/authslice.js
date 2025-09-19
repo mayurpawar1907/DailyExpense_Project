@@ -47,6 +47,7 @@ const initialState = {
   users: loadUsers(),
   ...loadSession(), // persist login state
   error: null,
+  userdetails: null, // 🔹 extra field for profile/details
 };
 
 const authSlice = createSlice({
@@ -55,42 +56,72 @@ const authSlice = createSlice({
   reducers: {
     signup: (state, action) => {
       const userExists = state.users.find(
-        (u) => u.email === action.payload.email
+        (u) => u.email.toLowerCase() === action.payload.email.toLowerCase()
       );
+
       if (!userExists) {
-        state.users.push(action.payload);
+        const newUser = {
+          ...action.payload,
+          id: Date.now(), // assign unique id
+        };
+        state.users.push(newUser);
         saveUsers(state.users);
         state.error = null;
       } else {
         state.error = "User already exists!";
       }
     },
+
     login: (state, action) => {
       const user = state.users.find(
         (u) =>
-          u.email === action.payload.email &&
+          u.email.toLowerCase() === action.payload.email.toLowerCase() &&
           u.password === action.payload.password
       );
+
       if (user) {
         state.isLoggedIn = true;
         state.currentUser = user;
+        state.userdetails = user; // 🔹 also set as userdetails
         state.error = null;
         saveSession({ isLoggedIn: true, currentUser: user });
       } else {
         state.error = "Invalid email or password!";
       }
     },
+
     logout: (state) => {
       state.isLoggedIn = false;
       state.currentUser = null;
+      state.userdetails = null; // 🔹 clear details
       state.error = null;
       localStorage.removeItem("authSession");
     },
+
+    setUserDetails: (state, action) => {
+      // ✅ Update local state
+      state.userdetails = { ...state.userdetails, ...action.payload };
+      state.currentUser = { ...state.currentUser, ...action.payload };
+
+      // ✅ Update user in the users[] array
+      const userIndex = state.users.findIndex(
+        (u) => u.id === state.currentUser?.id
+      );
+      if (userIndex !== -1) {
+        state.users[userIndex] = state.currentUser;
+        saveUsers(state.users);
+      }
+
+      // ✅ Persist new session
+      saveSession({ isLoggedIn: state.isLoggedIn, currentUser: state.currentUser });
+    },
+
     clearError: (state) => {
       state.error = null;
     },
   },
 });
 
-export const { signup, login, logout, clearError } = authSlice.actions;
+export const { signup, login, logout, clearError, setUserDetails } =
+  authSlice.actions;
 export default authSlice.reducer;

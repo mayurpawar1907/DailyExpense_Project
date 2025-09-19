@@ -10,8 +10,8 @@ import Signup from "./Signup";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../Featurs/auth/authslice";
 import profile3 from "../assets/profile3.svg";
-// ✅ FIX: use NavLink from react-router-dom
 import { NavLink } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -20,9 +20,12 @@ function Navbar() {
 
   const dispatch = useDispatch();
   const { isLoggedIn, currentUser } = useSelector((state) => state.auth);
+  const navigate = useNavigate();
 
   const handleLogout = () => {
     dispatch(logout());
+    navigate("/")
+    
   };
 
   return (
@@ -31,12 +34,14 @@ function Navbar() {
       <NavLink
         to="/"
         className="no-underline"
-        onClick={() => setIsMobileMenuOpen(false)} // ✅ close menu if clicked on mobile
+        onClick={() => setIsMobileMenuOpen(false)}
       >
         <div className="flex items-center gap-2 cursor-pointer">
           <img src={logo} alt="Logo" className="h-[30px] w-[30px]" />
           <h6 className="font-[Poppins] font-semibold text-lg cursor-pointer">
-            {isLoggedIn ? `${currentUser?.name}'s Dashboard` : "Expense Tracker"}
+            {isLoggedIn
+              ? `${currentUser?.name}'s Dashboard`
+              : "Expense Tracker"}
           </h6>
         </div>
       </NavLink>
@@ -57,7 +62,7 @@ function Navbar() {
             >
               <img
                 src={profile3}
-                alt=""
+                alt="profile"
                 className="h-4 w-6 hover:text-indigo-600 transition"
               />
               <p className="font-[Poppins] font-medium text-gray-700 hover:text-indigo-600 transition relative right-[8px]">
@@ -68,18 +73,17 @@ function Navbar() {
         ) : (
           <>
             <div className="flex items-center">
-              <img src={profile3} alt="" className="h-4 w-6" />
+              <img src={profile3} alt="profile" className="h-4 w-6" />
               <p className="font-[Poppins] font-medium text-gray-700">
                 {currentUser?.name}
               </p>
             </div>
 
-    
             <NavLink
-              to="/dashboard"
-              className="px-3 py-1 rounded-lg font-[Poppins]  text-gray-700 hover:text-indigo-600   transition"
+              to="/home"
+              className="px-3 py-1 rounded-lg font-[Poppins] text-gray-700 hover:text-indigo-600 transition"
             >
-              Dashboard
+            Home
             </NavLink>
 
             <button
@@ -90,13 +94,12 @@ function Navbar() {
             </button>
 
             <div className="flex items-center gap-4 cursor-pointer">
-              
               <NavLink to="/notification">
-              <img
-                src={Notification}
-                alt="Notification"
-                className="h-6 w-6 hover:text-indigo-600 transition"
-              />
+                <img
+                  src={Notification}
+                  alt="Notification"
+                  className="h-6 w-6 hover:text-indigo-600 transition"
+                />
               </NavLink>
             </div>
           </>
@@ -154,10 +157,9 @@ function Navbar() {
                   {currentUser?.name}
                 </p>
 
-                {/* ✅ Dashboard Link in mobile */}
                 <NavLink
                   to="/dashboard"
-                  className="font-[Poppins] text-black hover:text-black   transition"
+                  className="font-[Poppins] text-black hover:text-black transition"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Dashboard
@@ -171,12 +173,16 @@ function Navbar() {
                 </button>
 
                 <div className="flex items-center gap-4 cursor-pointer">
-                  <img src={Setting} alt="Setting" className="h-6 w-6" />
-                  <img
-                    src={Notification}
-                    alt="Notification"
-                    className="h-6 w-6"
-                  />
+                  <NavLink
+                    to="/notification"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <img
+                      src={Notification}
+                      alt="Notification"
+                      className="h-6 w-6"
+                    />
+                  </NavLink>
                 </div>
               </>
             )}

@@ -52,7 +52,7 @@ export default function Login({ onClose }) {
       );
 
       setTimeout(() => {
-        navigate("/dashboard");
+        navigate("/home");
         if (onClose) onClose();
       }, 2000);
     }
