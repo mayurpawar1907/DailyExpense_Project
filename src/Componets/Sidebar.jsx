@@ -1,26 +1,32 @@
 import React, { useState } from "react";
-import Dash from "../assets/dash.svg";
-import Table from "../assets/table.svg";
-import Billing from "../assets/billing.svg";
-import RTL from "../assets/rtl.svg";
-import profile2 from "../assets/profile2.svg";
-import Question from "../assets/Question.svg";
-import SettingsIcon from "../assets/Setting.svg";
-import { NavLink } from "react-router-dom";
-import { FaPiggyBank, FaRegListAlt, FaPlusCircle } from "react-icons/fa";
+import { NavLink, useNavigate } from "react-router-dom";
+import { MdDashboard, MdSavings } from "react-icons/md";
+import { FaCalendarAlt, FaMoneyBillWave, FaUserCircle } from "react-icons/fa";
+import { GiTargetPrize } from "react-icons/gi";
+import { LogOut } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useDispatch } from "react-redux";
+import { logout } from "../Featurs/auth/authslice";
 
 function Sidebar() {
-  const [showSettings, setShowSettings] = useState(false);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const [showSavingPlans, setShowSavingPlans] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+
+  const handleLogoutConfirm = () => {
+    dispatch(logout());
+    navigate("/");
+  };
 
   return (
-    <div className="bg-[#F1F3F6] h-screen p-4 w-64 shadow-[4px_0_10px_rgba(0,0,0,0.1)] relative overflow-y-hidden">
-      
-      {/* Dashboard Option */}
+    <div className="bg-[#F1F3F6] h-auto p-4 w-64 shadow-[4px_0_10px_rgba(0,0,0,0.1)] relative overflow-y-hidden">
+
+      {/* Dashboard */}
       <div className="ml-4 flex gap-2 cursor-pointer mt-3 mb-3">
         <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md">
-          <img src={Dash} alt="Dashboard" className="h-[20px] w-[20px] object-cover" />
+          <MdDashboard size={20} style={{ color: "#4285F4" }} />
         </div>
         <NavLink to="/dash">
           <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
@@ -29,10 +35,10 @@ function Sidebar() {
         </NavLink>
       </div>
 
-      {/* Calendar Option */}
+      {/* Calendar */}
       <div className="p-4 flex gap-2 cursor-pointer">
         <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md">
-          <img src={Table} alt="Calendar" className="h-[20px] w-[20px] object-cover" />
+          <FaCalendarAlt size={20} style={{ color: "#4285F4" }} />
         </div>
         <NavLink to="/calendar">
           <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
@@ -41,34 +47,22 @@ function Sidebar() {
         </NavLink>
       </div>
 
-      {/* Billing Option */}
+      {/* Expenses */}
       <div className="p-4 flex gap-2 cursor-pointer">
         <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md">
-          <img src={Billing} alt="Billing" className="h-[20px] w-[20px] object-cover" />
+          <FaMoneyBillWave size={20} style={{ color: "#4285F4" }} />
         </div>
-        <NavLink to="/billing">
+        <NavLink to="/list">
           <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
-            Billing
+            Expenses
           </h2>
         </NavLink>
       </div>
 
-      {/* RTL Option */}
+      {/* Savings */}
       <div className="p-4 flex gap-2 cursor-pointer">
         <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md">
-          <img src={RTL} alt="RTL" className="h-[20px] w-[20px] object-cover" />
-        </div>
-        <NavLink to="/taskbudget">
-          <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
-            RTL
-          </h2>
-        </NavLink>
-      </div>
-
-      {/* Savings Option */}
-      <div className="p-4 flex gap-2 cursor-pointer">
-        <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md text-[#4A5568]">
-          <FaPiggyBank size={20} />
+          <MdSavings size={20} style={{ color: "#4285F4" }} />
         </div>
         <NavLink to="/saving">
           <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
@@ -77,85 +71,106 @@ function Sidebar() {
         </NavLink>
       </div>
 
-      {/* Saving Plans Dropdown */}
-      <div
-        className="p-4 flex gap-2 cursor-pointer relative"
-        onClick={() => setShowSavingPlans(!showSavingPlans)}
-      >
-        <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md text-[#4A5568]">
-          <FaRegListAlt size={20} />
-        </div>
-        <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
-          Saving Plans
-        </h2>
-
-        <AnimatePresence>
-          {showSavingPlans && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
-              className="absolute left-[50px] top-[60px] bg-white shadow-lg rounded-lg w-44 p-3 z-50"
-            >
-              <NavLink
-                to="/myplans"
-                className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 rounded-md text-[#4A5568] font-medium"
-              >
-                <FaRegListAlt /> My Plans
-              </NavLink>
-              <NavLink
-                to="/addplans"
-                className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 rounded-md text-[#4A5568] font-medium"
-              >
-                <FaPlusCircle /> Add Plan
-              </NavLink>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* Add Expense Option */}
+      {/* Budget Planner */}
       <div className="p-4 flex gap-2 cursor-pointer">
         <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md">
-          <img src={Question} alt="Add Expense" className="h-[20px] w-[20px] object-cover" />
+          <MdSavings size={20} style={{ color: "#4285F4" }} />
         </div>
-        <NavLink to="/add">
+        <NavLink to="/budge">
           <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
-            Add Expense
+            Budget Planner
           </h2>
         </NavLink>
       </div>
 
-      {/* Settings Option */}
+      {/* Saving Plans */}
       <div
         className="p-4 flex gap-2 cursor-pointer relative"
-        onClick={() => setShowSettings(!showSettings)}
+        onClick={() => setShowSavingPlans(!showSavingPlans)}
       >
         <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md">
-          <img src={SettingsIcon} alt="Settings" className="h-[20px] w-[20px] object-cover" />
+          <GiTargetPrize size={20} style={{ color: "#4285F4" }} />
         </div>
-        <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">Settings</h2>
-
-        {/* Popup for Settings */}
-        {showSettings && (
-          <div className="absolute top-[60px] left-[50px] bg-white shadow-lg rounded-lg w-40 p-3 z-50">
-            <button className="w-full text-left px-3 py-2 hover:bg-gray-100 rounded-md text-red-600 font-semibold">
-              Logout
-            </button>
-          </div>
-        )}
+        <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
+          Saving Plans
+        </h2>
       </div>
 
-      {/* Profile Option */}
+      {/* My Plans */}
       <div className="p-4 flex gap-2 cursor-pointer">
         <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md">
-          <img src={profile2} alt="profile" className="h-[20px] w-[20px] object-cover" />
+          <MdSavings size={20} style={{ color: "#4285F4" }} />
         </div>
-        <NavLink to="/profile">
-          <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">Profile</h2>
+        <NavLink to="/myplans">
+          <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
+            My Plans
+          </h2>
         </NavLink>
       </div>
+
+      {/* Profile */}
+      <div className="p-4 flex gap-2 cursor-pointer">
+        <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md">
+          <FaUserCircle size={20} style={{ color: "#4285F4" }} />
+        </div>
+        <NavLink to="/profile">
+          <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
+            Profile
+          </h2>
+        </NavLink>
+      </div>
+
+      {/* Logout */}
+      <div
+        className="p-4 flex gap-2 cursor-pointer"
+        onClick={() => setShowLogoutModal(true)}
+      >
+        <div className="h-[30px] w-[30px] bg-white flex justify-center items-center rounded-md">
+          <LogOut size={20} style={{ color: "#4285F4" }} />
+        </div>
+        <h2 className="font-[poppins] font-semibold text-[15px] text-[#4A5568] mt-1">
+          Logout
+        </h2>
+      </div>
+
+      {/* Logout Modal */}
+      <AnimatePresence>
+        {showLogoutModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0  bg-opacity-40 flex items-center justify-center z-50"
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="bg-white p-6 rounded-2xl shadow-lg w-80 text-center"
+            >
+              <h2 className="text-xl font-bold mb-4 text-red-600">⚠️ Confirm Logout</h2>
+              <p className="mb-6 text-gray-600">
+                Are you sure you want to logout? You will need to login again.
+              </p>
+              <div className="flex justify-center gap-4">
+                <button
+                  onClick={handleLogoutConfirm}
+                  className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
+                >
+                  Yes, Logout
+                </button>
+                <button
+                  onClick={() => setShowLogoutModal(false)}
+                  className="bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400"
+                >
+                  Cancel
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 // src/pages/ExpenseGraphPage.jsx
 import React, { useState, useEffect } from "react";
-import Sidebar from "../Componets/Sidebar";
+import Sidebar from "./Sidebar";
 import { motion } from "framer-motion";
 import Chart from "react-apexcharts";
 

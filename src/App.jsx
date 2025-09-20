@@ -18,7 +18,7 @@ import Calendar from "./Componets/Calendar"
  import ProfilePage from "./Componets/Profile";
  import BillingPage from "./Componets/Billing";
  import DashboardPage from "./Componets/Dashboard";
- import ExpenseGraphPage from "./Componets/RTL";
+ import ExpenseGraphPage from "./Componets/Graph";
  import   GoalsPage  from "./Componets/Saving"
  import BankTransactionsPage from "./Componets/Account";
 import SavingPlans from "./Componets/SavingPlans";
@@ -28,7 +28,8 @@ import HomePage from "./Componets/HomePage";
 
 import LearnMore from "./Componets/LernMore";
 import DetailPage from "./Componets/DetailsPage";
-
+import ExpenseList from "./Componets/ExpenseList";
+import BudgetPlanner from "./Componets/Budged";
 // ✅ PrivateRoute
 function PrivateRoute({ children }) {
   const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
@@ -74,7 +75,9 @@ function App() {
                   <Route path="/myplans" element={<MyPlans/>}/>
                   <Route path="/addplans" element={<AddPlan/>}/>
                       <Route path="/learn" element={<LearnMore/>}/>
-                       <Route path="/dashboard/details/:type"  element={<DetailPage/>}/>
+                       <Route path="/dashboard/details/:type" element={<DetailPage/>}/>
+                       <Route path="/list" element={<ExpenseList/>}/>
+                          <Route path="/budge" element={<BudgetPlanner/>}/>
 
                   
             

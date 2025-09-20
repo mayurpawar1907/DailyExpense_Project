@@ -7,30 +7,24 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { motion, AnimatePresence } from "framer-motion";
 import Login from "../Componets/Login";
 import Signup from "./Signup";
-import { useSelector, useDispatch } from "react-redux";
-import { logout } from "../Featurs/auth/authslice";
+import { useSelector } from "react-redux";
+
 import profile3 from "../assets/profile3.svg";
 import { NavLink } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isSignupOpen, setIsSignupOpen] = useState(false);
 
-  const dispatch = useDispatch();
+  
   const { isLoggedIn, currentUser } = useSelector((state) => state.auth);
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    dispatch(logout());
-    navigate("/")
-    
-  };
+  
 
   return (
     <nav className="w-full bg-white h-[50px] shadow-sm px-4 md:px-6 flex items-center justify-between relative z-50">
-      {/* Logo */}
+      
       <NavLink
         to="/"
         className="no-underline"
@@ -86,12 +80,7 @@ function Navbar() {
             Home
             </NavLink>
 
-            <button
-              onClick={handleLogout}
-              className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg font-[Poppins]"
-            >
-              Logout
-            </button>
+         
 
             <div className="flex items-center gap-4 cursor-pointer">
               <NavLink to="/notification">
@@ -165,12 +154,7 @@ function Navbar() {
                   Dashboard
                 </NavLink>
 
-                <button
-                  onClick={handleLogout}
-                  className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg font-[Poppins]"
-                >
-                  Logout
-                </button>
+              
 
                 <div className="flex items-center gap-4 cursor-pointer">
                   <NavLink

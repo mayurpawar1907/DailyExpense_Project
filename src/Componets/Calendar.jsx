@@ -2,12 +2,11 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Sidebar from "./Sidebar";
-import { ChevronLeft, ChevronRight } from "lucide-react"; // prettier icons
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = [
-  "January","February","March","April","May","June",
-  "July","August","September","October","November","December"
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
 ];
 
 const Calendar = () => {
@@ -84,6 +83,7 @@ const Calendar = () => {
     exit: (direction) => ({ x: direction > 0 ? -300 : 300, opacity: 0 }),
   };
 
+  // 🎨 Three alternating colors for events inside calendar boxes
   const bgColors = ["#3b82f6", "#22c55e", "#f97316"];
 
   return (
@@ -98,51 +98,46 @@ const Calendar = () => {
         >
           {/* Header */}
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-3xl font-bold  fonyt-[poppins]text-gray-800">📅 Calendar</h2>
-            
-            {/* Stylish Controls */}
-            <div className="flex items-center gap-3 bg-gray-50 px-4 py-2 rounded-full shadow-inner">
+            <h2 className="text-3xl font-bold text-gray-800">📅 Calendar</h2>
+            <div className="flex items-center gap-2">
               <motion.button
                 onClick={handlePrevMonth}
                 whileTap={{ scale: 0.9 }}
-                className="flex items-center gap-1 px-3 py-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400 text-white shadow hover:from-yellow-500 hover:to-orange-500"
+                className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 shadow"
               >
-                <ChevronLeft size={18}/> Prev
+                Prev
               </motion.button>
-
               <motion.select
                 value={currentMonth.getMonth()}
                 onChange={handleMonthChange}
                 whileTap={{ scale: 0.95 }}
-                className="px-3 py-2 rounded-lg border shadow focus:outline-none focus:ring-2 focus:ring-yellow-400 bg-white"
+                className="px-2 py-1 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-400"
               >
                 {MONTHS.map((month, idx) => (
                   <option key={idx} value={idx}>{month}</option>
                 ))}
               </motion.select>
-
               <motion.select
                 value={currentMonth.getFullYear()}
                 onChange={handleYearChange}
                 whileTap={{ scale: 0.95 }}
-                className="px-3 py-2 rounded-lg border shadow focus:outline-none focus:ring-2 focus:ring-yellow-400 bg-white"
+                className="px-2 py-1 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-400"
               >
                 {years.map((year) => (
                   <option key={year} value={year}>{year}</option>
                 ))}
               </motion.select>
-
               <motion.button
                 onClick={handleNextMonth}
                 whileTap={{ scale: 0.9 }}
-                className="flex items-center gap-1 px-3 py-2 rounded-full bg-gradient-to-r from-orange-400 to-yellow-400 text-white shadow hover:from-orange-500 hover:to-yellow-500"
+                className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 shadow"
               >
-                Next <ChevronRight size={18}/>
+                Next
               </motion.button>
             </div>
           </div>
 
-          {/* Calendar Grid */}
+          {/* Calendar grid */}
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={currentMonth.getMonth() + "-" + currentMonth.getFullYear()}
@@ -225,6 +220,99 @@ const Calendar = () => {
           </AnimatePresence>
         </motion.div>
       </div>
+
+      {/* Add Event Modal */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              className="bg-white rounded-2xl p-6 w-96 shadow-[0_20px_50px_rgba(0,0,0,0.3)] ring-1 ring-gray-200"
+            >
+              <h3 className="text-xl font-semibold mb-4">
+                Add Event - {selectedDate?.toDateString()}
+              </h3>
+              <input
+                type="text"
+                placeholder="Event Title"
+                value={newEventTitle}
+                onChange={(e) => setNewEventTitle(e.target.value)}
+                className="w-full p-2 border rounded mb-4 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+              />
+              <div className="flex justify-end gap-2">
+                <button
+                  onClick={() => setModalOpen(false)}
+                  className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleAddEvent}
+                  className="px-4 py-2 bg-yellow-400 rounded hover:bg-yellow-500 text-white"
+                >
+                  Add
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Events List Modal */}
+      <AnimatePresence>
+        {openEvents && (
+          <motion.div
+            className="fixed inset-0  bg-opacity-40 flex items-center justify-center z-50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              className="bg-white rounded-2xl p-6 w-[400px] max-h-[70vh] overflow-y-auto 
+                         shadow-[0_20px_50px_rgba(0,0,0,0.3)] ring-1 ring-gray-200"
+            >
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-xl font-semibold text-gray-800">📌 Events</h3>
+                <button
+                  onClick={() => setOpenEvents(null)}
+                  className="text-gray-500 hover:text-gray-700"
+                >
+                  ✖
+                </button>
+              </div>
+
+              <div className="space-y-2">
+                {openEvents.map((ev, i) => (
+                  <motion.div
+                    key={i}
+                    onClick={() => handleEventClick(ev)}
+                    className="flex items-center justify-between px-3 py-2 rounded-lg text-white shadow cursor-pointer hover:scale-[1.02] transition"
+                    style={{ backgroundColor: ev.color }}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <span className="truncate">{ev.title}</span>
+                    <span className="text-xs bg-white/20 px-2 py-0.5 rounded">
+                      {ev.date}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
